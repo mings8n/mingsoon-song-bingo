@@ -505,7 +505,7 @@ details.bulk .sub{margin:8px 0;}
 <body>
 <header>
   <div class="hdr-top">
-    <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고<small>관리자 · v22</small></div>
+    <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고<small>관리자 · v23</small></div>
     <div class="hdr-r">
       <button class="btn-sm" id="langBtn">日本語</button>
       <button class="btn-sm icon-btn" id="themeBtn" aria-label="다크 모드">🌙</button>
@@ -1569,7 +1569,7 @@ function renderParticipants() {
   const nickCount = {}; S.boards.forEach(b => { const k = String(b.nick || '').trim().toLowerCase(); nickCount[k] = (nickCount[k] || 0) + 1; });
   const dupMark = b => nickCount[String(b.nick || '').trim().toLowerCase()] > 1 ? ` <span class="badge used" title="같은 닉네임이 여러 개 있어요">${esc(tr('중복'))}</span>` : '';
   el.innerHTML = `<table class="ptable"><thead><tr><th>닉네임</th><th>채운 칸</th><th>빙고</th><th>받을 보상</th><th></th></tr></thead><tbody>${
-    list.map(p => `<tr><td><b>${esc(p.b.nick || '이름 없음')}</b>${dupMark(p.b)}</td><td>${p.fill}/25</td><td class="bn">${p.n}줄</td>
+    list.map(p => `<tr><td><b>${esc(p.b.nick || '이름 없음')}</b>${dupMark(p.b)}</td><td>${p.fill}/${NN()}</td><td class="bn">${p.n}줄</td>
       <td class="rwl">${p.rw.map(r => `${ordLabel(r.lines)} ${esc(r.text || '')}`).join('<br>') || '-'}</td>
       <td class="ops"><button data-view="${esc(p.b.id)}">보기</button><button class="del" data-pdel="${esc(p.b.id)}">삭제</button></td></tr>`).join('')
   }</tbody></table>`;
