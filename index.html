@@ -263,6 +263,83 @@ input,textarea,select{color:var(--g800);}
 .shot-box h3{font-size:16px;font-weight:700;margin-bottom:10px;}
 .shot-box img{width:100%;border-radius:10px;border:1px solid var(--g200);display:block;}
 .shot-box .note{font-size:12px;color:var(--g500);margin-top:8px;line-height:1.5;}
+
+/* ── 크리스마스 테마 (방 설정 → 테마 색 → 크리스마스) ── */
+.xscene{display:none;}
+[data-look="christmas"]{--gold:#f2c14e;--pine:#17533f;--pine-dk:#0f3d2e;--berry:#133c2f;--snow:#fff;}
+[data-theme="dark"][data-look="christmas"]{--card:#13302a;--g50:#183a32;--g100:#1f463c;--g200:#2a564a;--g300:#3d6e61;--g400:#8fb0a6;--g500:#a9c5bc;--g600:#c8dcd5;--g800:#f3f8f5;--pine:#0f4030;--pine-dk:#0a2c21;--berry:#0b2a21;--snow:#dfeeee;}
+[data-look="christmas"] header{background:var(--berry);border-bottom:none;}
+[data-look="christmas"] .logo,[data-look="christmas"] .now-label,[data-look="christmas"] .logo small{color:#fff;}
+[data-look="christmas"] .logo em{color:var(--gold);}
+[data-look="christmas"] .hdr-r>span{color:#9dbbb0!important;}
+[data-look="christmas"] header .btn-sm{color:#fff;border-color:rgba(255,255,255,.4);}
+[data-look="christmas"] header .btn-sm:hover{background:rgba(255,255,255,.14);}
+[data-look="christmas"] .nowbar{border-top-color:rgba(255,255,255,.2);}
+[data-look="christmas"] .now-chip.latest{background:var(--gold);border-color:var(--gold);color:#4a2a00;}
+[data-look="christmas"] .now-chip.latest .na,[data-look="christmas"] .now-chip.latest .nmine{color:#4a2a00;}
+[data-look="christmas"] .now-chip.latest .nno{color:#8a1522;}
+[data-look="christmas"] main{padding-top:20px;}
+/* 상단 배너: 헤더와 이어지는 단색 + 나무 실루엣 */
+[data-look="christmas"] .xscene{display:block;position:relative;overflow:hidden;background:var(--berry);}
+[data-look="christmas"] .xscene+main{padding-top:20px;}
+.xin{position:relative;max-width:1120px;height:clamp(104px,14vw,150px);margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.xin h1{flex:none;font-size:clamp(23px,3.6vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#fff;}
+.xin svg{flex:0 1 420px;min-width:0;height:100%;align-self:flex-end;display:block;}
+.xsnow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:xfall linear infinite;will-change:transform;}
+@keyframes xfall{to{transform:translate3d(14px,175px,0);}}
+/* 빙고판: 눈 쌓인 초록 액자 */
+[data-look="christmas"] .layout{margin-top:26px;}
+[data-look="christmas"] .board-wrap{position:relative;background:var(--pine);border:none;border-radius:18px;padding:30px 18px 18px;box-shadow:inset 0 0 0 4px var(--pine-dk),0 8px 0 var(--pine-dk);}
+[data-look="christmas"] .board-wrap::before{content:'';position:absolute;left:-7px;right:-7px;top:-13px;height:36px;pointer-events:none;z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36'%3E%3Cpath d='M0 9C40 0 70 0 110 7S180 9 220 9V24C206 24 206 33 194 33S182 25 168 25 154 30 144 30 134 22 118 22 104 35 90 35 76 24 60 24 46 29 34 29 20 24 0 24Z' fill='%23fff'/%3E%3Cpath d='M0 24C20 24 22 29 34 29S46 24 60 24 78 35 90 35 104 22 118 22 134 30 144 30 154 25 168 25 182 33 194 33 206 24 220 24' fill='none' stroke='%23cfe2ea' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x left top;border-radius:16px 16px 0 0;}
+[data-theme="dark"][data-look="christmas"] .board-wrap::before{opacity:.92;}
+[data-look="christmas"] .board-hint{color:#cfe6dc;}
+[data-look="christmas"] .cell{border-width:2px;border-radius:14px;background:#fffdf8;border-color:#fffdf8;}
+[data-look="christmas"] .cell.placed{background:#fff;border-color:var(--gold);}
+[data-look="christmas"] .cell .cond{color:#1c5a45;}
+[data-look="christmas"] .cell .song{color:#23211f;}
+[data-look="christmas"] .cell .artist{color:#6d6862;}
+[data-look="christmas"] .cell.checked{background:#b3202e;border-color:var(--gold);}
+[data-look="christmas"] .cell.checked .cond,[data-look="christmas"] .cell.checked .song,[data-look="christmas"] .cell.checked .artist{color:#fff;}
+[data-look="christmas"] .cell.checked .stamp{width:26px;height:26px;top:6px;right:6px;border-radius:0;font-size:11px;color:#8a1522;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M17 1.5l4.6 9.8 10.7 1.3-7.9 7.3 2.1 10.6L17 25.2l-9.5 5.3 2.1-10.6-7.9-7.3 10.7-1.3z' fill='%23f2c14e' stroke='%23f2c14e' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;}
+[data-look="christmas"] .cell.target{background:#fff1cf;border-color:var(--gold);border-style:dashed;}
+[data-look="christmas"] .cell.picked{border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.45);}
+[data-look="christmas"] .cell.pickable:hover{border-color:var(--gold);}
+[data-look="christmas"] .cell .xdel{background:#f1ece4;color:#6d6862;}
+[data-look="christmas"] .cell.agg .agt{color:#23211f;}
+[data-look="christmas"] .cell.agg .agn,[data-look="christmas"] .cell.agg .ag.done .agt{color:#a81c2b;}
+[data-look="christmas"] .cell.agg .agm,[data-look="christmas"] .cell .nocond{color:#77716a;}
+/* 주인공은 노래 제목: 아이콘은 빈칸에만 작고 옅게 */
+.cell .orn{position:absolute;right:8%;bottom:8%;width:22%;height:22%;opacity:.38;pointer-events:none;}
+.cell .orn svg{width:100%;height:100%;display:block;}
+.cell.nocond .orn{inset:37%;width:auto;height:auto;}
+.cell.nocond .cond:empty{display:none;}
+.cell.nocond.placed{justify-content:center;align-items:center;text-align:center;}
+.cell.nocond.placed .song,.cell.nocond.placed .artist{position:relative;z-index:4;margin:0;max-width:100%;}
+.cell.nocond.placed .song{-webkit-line-clamp:3;font-weight:800;line-height:1.22;letter-spacing:-.02em;}
+.cell.nocond.placed .artist{margin-top:5px;}
+.board.n3 .cell.nocond.placed{padding:10px 14px;}
+.board.n3 .cell.nocond .song{font-size:clamp(17px,2.2vw,28px);}
+.board.n3 .cell.nocond .artist{font-size:15px;}
+.board.n4 .cell.nocond .song{font-size:clamp(13px,1.7vw,20px);}
+@media(max-width:560px){.board.n3 .cell.nocond.placed{padding:6px;}.board.n3 .cell.nocond .song{font-size:16px;}}
+/* 노래 목록 */
+[data-look="christmas"] .pool{border:none;padding-top:26px;box-shadow:0 6px 0 var(--g200);}
+[data-look="christmas"] .pool::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(120deg,#b3202e 0 12px,#fff 12px 24px);}
+[data-look="christmas"] .song-item{border-radius:11px;}
+[data-look="christmas"] .song-item:not(.off) .grip{color:#c98a8f;}
+[data-look="christmas"] .ghost{background:#b3202e;color:#fff;border:2px solid var(--gold);box-shadow:0 8px 20px rgba(60,10,16,.35);}
+[data-look="christmas"] .rw.final{background:#b3202e;border-color:#b3202e;color:#fff;}
+[data-look="christmas"] .rw.final .n{background:var(--gold);color:#4a2a00;}
+[data-look="christmas"] .celebrate{border:6px solid #b3202e;outline:3px solid var(--gold);outline-offset:-12px;padding:38px 28px;}
+[data-look="christmas"] .celebrate .big{}
+[data-look="christmas"] .celebrate.final .big{color:var(--blue-dk);}
+@media(max-width:560px){
+  [data-look="christmas"] .board-wrap{padding:26px 10px 12px;}
+  [data-look="christmas"] .board{gap:6px;}
+  [data-look="christmas"] .cell{border-radius:10px;}
+  [data-look="christmas"] .cell.checked .stamp{width:18px;height:18px;font-size:8px;top:3px;right:3px;}
+}
+@media(prefers-reduced-motion:reduce){.xsnow i{animation:none;}}
 </style>
 <script>try{var t=localStorage.getItem('msbingo-theme');if(!t){var m=document.cookie.match(/(?:^|; )msbingo-theme=([^;]*)/);t=m?m[1]:null;}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -270,10 +347,22 @@ input,textarea,select{color:var(--g800);}
 <header>
   <div class="hdr-top">
     <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고</div>
-    <div class="hdr-r"><span style="font-size:11px;color:var(--g300);">v18</span><button class="btn-sm" id="langBtn">日本語</button><button class="btn-sm icon-btn" id="themeBtn" aria-label="다크 모드">🌙</button><a href="admin.html" class="btn-sm">관리자</a></div>
+    <div class="hdr-r"><span style="font-size:11px;color:var(--g300);">v21</span><button class="btn-sm" id="langBtn">日本語</button><button class="btn-sm icon-btn" id="themeBtn" aria-label="다크 모드">🌙</button><a href="admin.html" class="btn-sm">관리자</a></div>
   </div>
   <div class="nowbar" id="nowBar" hidden><span class="now-label">최근 부른 곡</span><div class="now-list" id="nowList"></div></div>
 </header>
+<div class="xscene">
+  <div class="xin">
+    <h1>크리스마스 노래 빙고</h1>
+    <svg viewBox="0 0 420 150" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+      <path d="M22 150L52 74l30 76zM330 150l34-92 34 92z" fill="#1d4d3d"/>
+      <path d="M84 150l40-110 40 110zM262 150l32-84 32 84z" fill="#276350"/>
+      <path d="M168 150L216 26l48 124z" fill="#f4f1e8"/><path d="M216 26l48 124h-48z" fill="#dcdccf"/>
+      <path d="M216 6l3.600 9.400 9.400 3.600-9.400 3.600-3.600 9.400-3.600-9.400-9.400-3.600 9.400-3.600z" fill="#e9bd5b"/>
+    </svg>
+  </div>
+  <div class="xsnow" id="xsnow"></div>
+</div>
 <main>
   <div id="roomGate" class="gate" style="display:none;">
     <h2>빙고 방 주소를 적어 주세요</h2>
@@ -418,7 +507,7 @@ function bingoOrder(cells) {
   return lines.map((l, li) => ({ li, name: names[li], cells: l, done: l.every(i => cells[i] && cells[i].checked), at: Math.max(...l.map(i => t(cells[i]))) }))
     .filter(x => x.done)
     .sort((a, b) => a.at - b.at || a.li - b.li)
-    .map((x, k) => ({ ...x, n: k + 1, color: LINE_COLORS[k % LINE_COLORS.length] }));
+    .map((x, k) => ({ ...x, n: k + 1, color: _roomTheme === 'christmas' ? XMAS_LINES[k % 8] : LINE_COLORS[k % LINE_COLORS.length] }));
 }
 
 // 빙고판 위에 줄 긋기 + 번호
@@ -431,6 +520,12 @@ function drawBingoLines(boardEl, order) {
   const ctr = i => { const r = cellsEl[i].getBoundingClientRect(); return [r.left - br.left + r.width/2, r.top - br.top + r.height/2, r.width]; };
   svg.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);
   let out = '';
+  if (_roomTheme === 'christmas') {
+    const w = ctr(0)[2], r = Math.max(9, w * 0.075), segs = order.map(o => ({ o, p: xmasSeg(ctr(o.cells[0]), ctr(o.cells[o.cells.length - 1]), w / 2) }));
+    segs.forEach(({ o, p }) => { out += `<line x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}" stroke="${o.color}" stroke-width="${Math.max(4, w * 0.05)}" stroke-linecap="round" opacity=".5"/>`; });
+    segs.forEach(({ o, p }) => { out += `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${o.color}" stroke="white" stroke-width="2"/><text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="central" fill="white" font-size="${r * 1.2}" font-weight="800" font-family="Pretendard, sans-serif">${o.n}</text>`; });
+    svg.innerHTML = out; return;
+  }
   order.forEach(o => {
     const [x1, y1, w] = ctr(o.cells[0]), [x2, y2] = ctr(o.cells[o.cells.length - 1]);
     const sw = Math.max(4, w * 0.07);
@@ -597,6 +692,7 @@ function renderNowBar(songs, extra) {
 // ── 방 테마 색 (관리자가 고르면 시청자 화면도 같이 바뀜) ──
 const THEMES = {
   default: null,
+  christmas: [354, 70, 'ko:크리스마스|ja:クリスマス'],
   red: [0, 75, 'ko:빨강|ja:レッド'], orange: [26, 85, 'ko:주황|ja:オレンジ'], yellow: [46, 88, 'ko:노랑|ja:イエロー'],
   green: [140, 45, 'ko:초록|ja:グリーン'], blue: [205, 70, 'ko:파랑|ja:ブルー'], indigo: [232, 55, 'ko:남색|ja:ネイビー'],
   purple: [275, 55, 'ko:보라|ja:パープル'], gray: [220, 8, 'ko:회색|ja:グレー'],
@@ -604,7 +700,16 @@ const THEMES = {
 const THEME_KEYS = Object.keys(THEMES);
 const themeLabel = k => { if (!THEMES[k]) return LANG === 'ja' ? 'デフォルト' : '기본'; const m = THEMES[k][2].match(LANG === 'ja' ? /ja:([^|]+)/ : /ko:([^|]+)/); return m ? m[1] : k; };
 let _roomTheme = 'default';
+// 크리스마스 테마와 '칸 주제 숨기기'는 tagJa 안에 저장해요 (이미 게시한 Firestore 규칙을 그대로 쓰기 위해서)
+const roomLook = meta => (meta && meta.tagJa && meta.tagJa._look === 'christmas') ? 'christmas' : ((meta && meta.theme) || 'default');
+const condHidden = meta => !!(meta && meta.tagJa && meta.tagJa._nocond === '1');
+// 줄 양 끝을 칸 가장자리까지 늘림. ↙ 줄은 별 도장과 안 겹치게 왼쪽 아래에서 시작
+const xmasSeg = (a, b, h) => { if (b[0] < a[0]) [a, b] = [b, a]; const dx = Math.sign(b[0] - a[0]) * h, dy = Math.abs(b[1] - a[1]) < 2 ? 0 : Math.sign(b[1] - a[1]) * h; return Math.abs(b[0] - a[0]) < 2 ? [a[0], a[1] - dy, b[0], b[1] + dy] : [a[0] - dx, a[1] - dy, b[0] + dx, b[1] + dy]; };
+const XMAS_LINES = ['#e39a1c','#2a9d6f','#3f86cf','#8a63c9','#e0713a','#2fa3a8','#d05595','#7c9130'];
 function themeVars(key, dark) {
+  if (key === 'christmas') return dark
+    ? { '--blue': '#c22f3c', '--blue-dk': '#ff9f9a', '--blue-lt': '#4d2226', '--blue-md': '#8f4a4d', '--blue-xl': '#2f2422', '--bg': '#0c221d', '--on-acc': '#ffffff' }
+    : { '--blue': '#b3202e', '--blue-dk': '#971a27', '--blue-lt': '#f8dcd9', '--blue-md': '#dd9a98', '--blue-xl': '#fdf2f0', '--bg': '#eaf2f4', '--on-acc': '#ffffff' };
   const t = THEMES[key]; if (!t) return null;
   const [h, s] = t, c = (sat, l) => `hsl(${h}, ${Math.round(sat)}%, ${l}%)`;
   const accL = key === 'yellow' ? 70 : key === 'gray' ? 74 : 76;
@@ -619,6 +724,7 @@ function themeVars(key, dark) {
 function applyRoomTheme(key) {
   _roomTheme = THEMES[key] !== undefined ? key : 'default';
   const root = document.documentElement;
+  root.dataset.look = _roomTheme === 'christmas' ? 'christmas' : '';
   ['--blue', '--blue-dk', '--blue-lt', '--blue-md', '--blue-xl', '--bg', '--on-acc'].forEach(n => root.style.removeProperty(n));
   const v = themeVars(_roomTheme, root.dataset.theme === 'dark');
   if (v) Object.entries(v).forEach(([k, x]) => root.style.setProperty(k, x));
@@ -642,6 +748,9 @@ setupHeaderButtons();
 
 // ── 일본어 번역 (화면에 그려지는 한국어 글자를 바로바로 바꿔요) ──
 const JA = {
+  '크리스마스 노래 빙고': 'クリスマス ソングビンゴ', '노래 목록에서 부르면 좋겠는 곡을 끌어 원하는 칸에 넣어 주세요. 넣은 곡은 끌어서 다른 칸으로 옮기거나, ×를 눌러 뺄 수 있어요.': '曲リストから歌ってほしい曲をドラッグして、好きなマスに入れてください。入れた曲はドラッグで別のマスに移動したり、×で外したりできます。',
+  '칸 주제': 'マスのお題', '숨기면 시청자가 원하는 칸에 자유롭게 넣어요. 적어 둔 주제는 지워지지 않아요': '隠すと視聴者が好きなマスに自由に入れられます。入力済みのお題は消えません', '보이기': '表示', '숨기기': '隠す',
+  '칸 주제를 숨겼어요.': 'お題を隠しました。', '칸 주제를 다시 보여요.': 'お題を表示しました。', '바꾸지 못했어요.': '変更できませんでした。',
   '노래': 'ソング', '빙고': 'ビンゴ', '관리자': '管理者', '내 닉네임': 'ニックネーム', '닉네임을 적어 주세요': 'ニックネームを入力',
   '저장': '保存', '불러오는 중': '読み込み中', '불러오는 중...': '読み込み中...', '내 빙고': 'マイビンゴ', '줄': '列', '참여': '参加', '명': '人',
   '노래 목록에서 곡을 끌어 조건에 맞는 칸에 넣어 주세요. 넣은 곡은 끌어서 다른 칸으로 옮기거나, ×를 눌러 뺄 수 있어요.': '曲リストから曲をドラッグして、お題に合うマスに入れてください。入れた曲はドラッグで別のマスに移動したり、×で外したりできます。',
@@ -825,7 +934,7 @@ const S = { roomName: '', conds: [], songs: [], songMap: new Map(), meta: null, 
 const isOpen = () => !!S.meta && S.meta.locked === false;
 const gridN = () => { const n = S.meta && S.meta.size; return [3, 4, 5].includes(n) ? n : 5; };
 const NN = () => gridN() * gridN();
-const activeConds = () => S.conds.slice(0, NN());
+const activeConds = () => { const l = S.conds.slice(0, NN()); return condHidden(S.meta) ? l.map(c => ({ ...c, cond: '', condJa: '' })) : l; };
 const rewards = () => (S.meta && S.meta.rewards) || [];
 const myIds = () => (S.board && Array.isArray(S.board.cells) && S.board.cells.length === 25) ? S.board.cells.slice() : Array(25).fill(null);
 const cellsNow = () => composeCells(activeConds(), myIds(), S.songMap);
@@ -838,6 +947,22 @@ function ask(title, text, ok = '확인') {
     $('confirmYes').onclick = () => done(true); $('confirmNo').onclick = () => done(false);
   });
 }
+
+// ── 크리스마스 장식 ──
+const GUIDE_COND = '노래 목록에서 곡을 끌어 조건에 맞는 칸에 넣어 주세요. 넣은 곡은 끌어서 다른 칸으로 옮기거나, ×를 눌러 뺄 수 있어요.';
+const GUIDE_FREE = '노래 목록에서 부르면 좋겠는 곡을 끌어 원하는 칸에 넣어 주세요. 넣은 곡은 끌어서 다른 칸으로 옮기거나, ×를 눌러 뺄 수 있어요.';
+const XORN = [
+  '<path d="M32 5l8 18 19 2-14 13 4 19-17-10-17 10 4-19L5 25l19-2z" fill="#f2c14e" stroke="#f2c14e" stroke-width="3" stroke-linejoin="round"/><path d="M32 5l8 18 19 2-14 13 4 19-17-10z" fill="#dfa52f"/>',
+  '<path d="M27 8h10v7H27z" fill="#dfa52f"/><circle cx="32" cy="37" r="22" fill="#c22f3c"/><path d="M32 59a22 22 0 0 0 14-39c2 20-9 32-31 32a22 22 0 0 0 17 7z" fill="#971a27"/><path d="M11 32q21 9 42 0v9q-21 9-42 0z" fill="#fff"/>',
+  '<path d="M24 58V24a11 11 0 0 1 22 0v5" fill="none" stroke="#d9a5a5" stroke-width="15" stroke-linecap="round"/><path d="M24 58V24a11 11 0 0 1 22 0v5" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M24 58V24a11 11 0 0 1 22 0v5" fill="none" stroke="#c22f3c" stroke-width="12" stroke-dasharray="8 7"/>',
+  '<path d="M9 28h46v30H9z" fill="#1c7a57"/><path d="M36 28h19v30H36z" fill="#145c41"/><path d="M6 20h52v11H6z" fill="#2a9d6f"/><path d="M27 20h10v38H27z" fill="#f2c14e"/><path d="M32 20C22 2 10 10 17 18zM32 20C42 2 54 10 47 18z" fill="#f2c14e" stroke="#dfa52f" stroke-width="2"/>',
+  '<path d="M28 50h8v9h-8z" fill="#6b4330"/><path d="M32 5l13 17h-6l11 14h-7l12 15H9l12-15h-7l11-14h-6z" fill="#1c7a57"/><path d="M32 5l13 17h-6l11 14h-7l12 15H32z" fill="#145c41"/><circle cx="26" cy="31" r="3" fill="#f2c14e"/><circle cx="38" cy="38" r="3" fill="#e8505b"/><circle cx="24" cy="45" r="3" fill="#74b9e6"/><circle cx="32" cy="6" r="4" fill="#f2c14e"/>',
+  '<circle cx="32" cy="51" r="6" fill="#dfa52f"/><path d="M32 9c-13 0-15 11-16 21-1 9-4 12-8 17h48c-4-5-7-8-8-17C47 20 45 9 32 9z" fill="#f2c14e"/><path d="M32 9c13 0 15 11 16 21 1 9 4 12 8 17H36c4-14 3-27-4-38z" fill="#dfa52f"/><path d="M20 12q12 9 24 0l-4-6-8 5-8-5z" fill="#c22f3c"/>',
+  '<path d="M20 8h20v24c5-6 14-3 12 4-2 9-9 18-18 18H26c-6 0-8-4-8-9z" fill="#c22f3c"/><path d="M34 8h6v24c5-6 14-3 12 4-2 9-9 18-18 18 6-12 4-30 0-46z" fill="#971a27"/><rect x="15" y="5" width="29" height="13" rx="6" fill="#fff" stroke="#d8e3e6" stroke-width="2"/>',
+  '<g stroke="#6aaed3" stroke-width="5" stroke-linecap="round" fill="none"><path d="M32 6v52M9.500 19l45 26M54.500 19l-45 26"/><path d="M25 11l7 7 7-7M25 53l7-7 7 7M11 27l9-2-2-9M53 37l-9 2 2 9M53 27l-9-2 2-9M11 37l9 2-2 9"/></g>',
+  '<path d="M20 26h24v32H20z" fill="#fff" stroke="#d8e3e6" stroke-width="2"/><path d="M34 26h10v32H34z" fill="#e6eef0"/><path d="M20 26h24v6c-3 0-3 7-6 7s-2-5-5-5-3 9-6 9-3-11-7-11z" fill="#c22f3c"/><path d="M32 26v-6" stroke="#23302f" stroke-width="2.5"/><path d="M32 3c7 8 6 17 0 17s-7-9 0-17z" fill="#f2a53a"/><path d="M11 56q11-9 21 0 10-9 21 0-10 9-21 3-11 6-21-3z" fill="#1c7a57"/><circle cx="32" cy="57" r="3.500" fill="#c22f3c"/>',
+].map(x => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" aria-hidden="true">${x}</svg>`);
+$('xsnow').innerHTML = Array.from({ length: 16 }, (_, i) => { const z = 2 + (i * 7) % 3, t = 9 + (i * 5) % 8; return `<i style="left:${(i * 29.7) % 100}%;width:${z}px;height:${z}px;opacity:${(.3 + (i % 4) * .1).toFixed(1)};animation-duration:${t}s;animation-delay:-${(i * 1.7) % t}s"></i>`; }).join('');
 
 // ── 닉네임 ──
 $('nick').value = S.nick;
@@ -927,6 +1052,8 @@ function renderStatus() {
   else if (isOpen()) { pill.className = 'pill open'; pill.innerHTML = '<span class="dot"></span>빙고판 채우는 중'; }
   else { pill.className = 'pill lock'; pill.innerHTML = '🔒 잠김'; }
   $('guide').classList.toggle('show', isOpen());
+  const free = S.conds.length >= 25 && activeConds().every(c => !c.cond);
+  if ($('guide').dataset.free !== String(free)) { $('guide').dataset.free = free; $('guide').textContent = tr(free ? GUIDE_FREE : GUIDE_COND); }
 }
 function renderBoard() {
   const b = $('board');
@@ -936,6 +1063,7 @@ function renderBoard() {
   b.style.setProperty('--n', gridN()); b.className = 'board n' + gridN();
   b.innerHTML = cells.map((c, i) => {
     const cls = ['cell'];
+    if (!c.cond) cls.push('nocond');
     const movable = open && c.songId && !c.checked;
     if (c.songId) cls.push('placed');
     if (c.checked) cls.push('checked');
@@ -945,6 +1073,7 @@ function renderBoard() {
     return `<div class="${cls.join(' ')}" data-idx="${i}">
       <div class="cond">${esc(c.cond)}</div>
       ${c.songId ? `<div class="song">${esc(c.song)}</div>${c.artist?`<div class="artist">${esc(c.artist)}</div>`:''}` : ''}
+      ${!c.songId && _roomTheme === 'christmas' ? `<span class="orn">${XORN[i % 9]}</span>` : ''}
       <span class="stamp">✓</span>
       ${movable ? `<button class="xdel" data-x="${i}" aria-label="빼기">×</button>` : ''}
     </div>`;
@@ -997,7 +1126,7 @@ function renderSung() {
     const c = where[s.id];
     return `<li class="sung"><span class="sn">${i + 1}</span>
       <div class="sbody"><div class="stitle">${esc(songTitle(s))}${songArtist(s) ? `<span class="sart">${esc(songArtist(s))}</span>` : ''}</div>
-      <div class="smeta">${c ? `<span class="scell">내 빙고판 ${esc(c.cond)} 칸</span>` : '<span class="scell out">내 빙고판에 없음</span>'}${(made[s.id] || []).map(o => `<span class="sbingo" style="background:${o.color}">${ordLabel(o.n)}</span>`).join('')}</div></div>
+      <div class="smeta">${c ? `<span class="scell">내 빙고판 ${esc(c.cond || (cells.indexOf(c) + 1) + '번')} 칸</span>` : '<span class="scell out">내 빙고판에 없음</span>'}${(made[s.id] || []).map(o => `<span class="sbingo" style="background:${o.color}">${ordLabel(o.n)}</span>`).join('')}</div></div>
       <span class="stime">${hhmm(s.sungAt)}</span></li>`;
   }).join('');
 }
@@ -1126,18 +1255,31 @@ function wrapLines(ctx, text, maxW, maxLines) {
   }
   return out;
 }
+// 크리스마스 사진 틀: 배너와 같은 단색 + 나무 실루엣, 흰 카드
+function drawXmasFrame(ctx, W, H, T) {
+  ctx.fillStyle = '#133c2f'; ctx.fillRect(0, 0, W, H);
+  const tri = (x, w, h, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x - w, T + 4); ctx.lineTo(x, T - h); ctx.lineTo(x + w, T + 4); ctx.fill(); };
+  tri(W - 330, 26, 56, '#1d4d3d'); tri(W - 82, 28, 66, '#1d4d3d'); tri(W - 272, 34, 80, '#276350'); tri(W - 136, 28, 62, '#276350'); tri(W - 200, 38, 88, '#f4f1e8');
+  ctx.fillStyle = '#dcdccf'; ctx.beginPath(); ctx.moveTo(W - 200, T - 88); ctx.lineTo(W - 162, T + 4); ctx.lineTo(W - 200, T + 4); ctx.fill();
+  ctx.fillStyle = '#e9bd5b'; ctx.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 4 : 11, t = k * Math.PI / 4 - Math.PI / 2; ctx.lineTo(W - 200 + r * Math.cos(t), T - 96 + r * Math.sin(t)); } ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '800 40px Pretendard, -apple-system, sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillText(tr('크리스마스 노래 빙고'), 56, T - 42);
+  rr(ctx, 26, T, W - 52, H - T - 26, 24); ctx.fillStyle = '#ffffff'; ctx.fill();
+}
 async function makeShot() {
   if (S.conds.length < 25) return;
   try { await document.fonts.ready; } catch {}
   const cells = cellsNow(), order = bingoOrder(cells), TC = shotColors();
   const F = w => `${w} {S}px Pretendard, -apple-system, sans-serif`;
   const font = (w, s) => F(w).replace('{S}', s);
+  const orns = _roomTheme === 'christmas' ? await Promise.all(XORN.map(x => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml,' + encodeURIComponent(x); }))) : [];
   const N = gridN(), W = 1080, P = 56, G = 12, CS = (W - P*2 - G*(N-1)) / N;
   const headH = 150, logH = order.length ? 40 + Math.ceil(order.length / 2) * 44 : 0;
   const H = P + headH + CS*N + G*(N-1) + logH + 70;
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const X = _roomTheme === 'christmas', XT = X ? 120 : 0;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H + XT + (X ? 28 : 0);
   const ctx = cv.getContext('2d');
   ctx.fillStyle = (themeVars(_roomTheme, false) || {})['--bg'] || '#f8fafc'; ctx.fillRect(0, 0, W, H);
+  if (X) { drawXmasFrame(ctx, W, H + XT + 28, XT); ctx.translate(0, XT); }
   // 머리
   ctx.fillStyle = '#1f2937'; ctx.font = font(700, 30); ctx.textBaseline = 'alphabetic';
   ctx.fillText(tr(`${S.roomName} 노래 빙고`.trim()), P, P + 30);
@@ -1154,12 +1296,15 @@ async function makeShot() {
   cells.forEach((c, i) => {
     const [x, y] = pos(i);
     rr(ctx, x, y, CS, CS, 18);
-    ctx.fillStyle = c.checked ? TC.acc : (c.songId ? '#ffffff' : '#f3f4f6'); ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = c.checked ? TC.acc : (c.songId ? TC.md : '#e5e7eb'); ctx.stroke();
+    ctx.fillStyle = c.checked ? TC.acc : (c.songId ? (X ? '#fff8e6' : '#ffffff') : '#f3f4f6'); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = X && c.songId ? '#f2c14e' : c.checked ? TC.acc : (c.songId ? TC.md : '#e5e7eb'); ctx.stroke();
+    if (orns[i % 9] && !c.cond && !c.songId) {
+      const z = CS * .26; ctx.globalAlpha = .4; ctx.drawImage(orns[i % 9], x + (CS - z) / 2, y + (CS - z) / 2, z, z); ctx.globalAlpha = 1;
+    }
     const cf = { 5: 24, 4: 30, 3: 38 }[N], sf = { 5: 26, 4: 32, 3: 40 }[N], af = { 5: 19, 4: 22, 3: 26 }[N];
     ctx.fillStyle = c.checked ? TC.on : '#4b5563'; ctx.globalAlpha = c.checked ? .8 : 1; ctx.font = font(800, cf);
     wrapLines(ctx, c.cond, CS - 28 - (c.checked ? 34 : 0), 2).forEach((l, k) => ctx.fillText(l, x + 14, y + 14 + cf + k * (cf + 4)));
-    if (c.songId) {
+    if (c.songId && !(X && !c.cond)) {
       ctx.globalAlpha = 1; ctx.font = font(800, sf); ctx.fillStyle = c.checked ? TC.on : '#1f2937';
       const tl = wrapLines(ctx, c.song, CS - 28, 2);
       const baseY = y + CS - 16 - (c.artist ? af + 7 : 0);
@@ -1174,15 +1319,29 @@ async function makeShot() {
   });
   // 빙고 줄
   const ctr = i => { const [x, y] = pos(i); return [x + CS/2, y + CS/2]; };
-  order.forEach(o => {
+  const xseg = o => xmasSeg(ctr(o.cells[0]), ctr(o.cells[o.cells.length - 1]), CS / 2);
+  if (X) {
+    order.forEach(o => { const p = xseg(o); ctx.globalAlpha = .5; ctx.strokeStyle = o.color; ctx.lineWidth = CS * .05; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[2], p[3]); ctx.stroke(); ctx.globalAlpha = 1; });
+    ctx.textAlign = 'center';
+    cells.forEach((c, i) => {
+      if (!c.songId || c.cond) return;
+      const [x, y] = pos(i), sf = { 5: 28, 4: 36, 3: 48 }[N], af = { 5: 19, 4: 22, 3: 27 }[N];
+      ctx.font = font(800, sf); const tl = wrapLines(ctx, c.song, CS - 44, 3), lh = sf * 1.2, th = tl.length * lh + (c.artist ? af + 12 : 0);
+      ctx.fillStyle = c.checked ? '#fff' : '#23211f';
+      tl.forEach((l, k) => ctx.fillText(l.trim(), x + CS / 2, y + (CS - th) / 2 + sf * .95 + k * lh));
+      if (c.artist) { ctx.font = font(500, af); ctx.fillStyle = c.checked ? 'rgba(255,255,255,.85)' : '#6d6862'; ctx.fillText(wrapLines(ctx, c.artist, CS - 44, 1)[0] || '', x + CS / 2, y + (CS + th) / 2 - 4); }
+    });
+    ctx.textAlign = 'left';
+  }
+  if (!X) order.forEach(o => {
     const [x1, y1] = ctr(o.cells[0]), [x2, y2] = ctr(o.cells[o.cells.length - 1]);
     ctx.globalAlpha = .6; ctx.strokeStyle = o.color; ctx.lineWidth = Math.max(14, CS * 0.065); ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.globalAlpha = 1;
   });
   order.forEach(o => {
     const [x1, y1] = ctr(o.cells[0]), [x2, y2] = ctr(o.cells[o.cells.length - 1]);
-    const bx = x1 + (x2 - x1) * .12, by = y1 + (y2 - y1) * .12;
-    const br = Math.max(24, CS * 0.12); ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fillStyle = o.color; ctx.fill();
+    const p = X && xseg(o), bx = X ? p[0] : x1 + (x2 - x1) * .12, by = X ? p[1] : y1 + (y2 - y1) * .12;
+    const br = X ? CS * .075 : Math.max(24, CS * 0.12); ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fillStyle = o.color; ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = font(800, Math.round(br * 1.1)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(o.n), bx, by + 1); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -1250,7 +1409,7 @@ onSnapshot(doc(db, 'rooms', ROOM), snap => {
   if (!S.meta) { showGate('없는 방이에요. 방 주소를 다시 확인해 주세요.'); return; }
   S.roomName = S.meta.name || '';
   TAG_JA = S.meta.tagJa || {};
-  applyRoomTheme(S.meta.theme || 'default');
+  applyRoomTheme(roomLook(S.meta));
   $('roomTitle').textContent = S.roomName; document.title = tr(`${S.roomName} 노래 빙고`);
   if (!isOpen()) S.sel = null;
   renderAll(); syncNick();
