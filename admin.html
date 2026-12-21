@@ -407,6 +407,13 @@ details.bulk .sub{margin:8px 0;}
 .board-tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
 .btn-blue.sm{font-size:12px;padding:6px 11px;}
 .cond .nocond{color:var(--g400);font-weight:500;font-style:normal;}
+.roombar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.roombar .rlabel{font-size:13px;font-weight:700;color:var(--g500);margin-right:4px;}
+.roomtab{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--g200);background:var(--card);color:var(--g600);border-radius:9px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;}
+.roomtab:hover{border-color:var(--blue);}
+.roomtab small{font-size:11px;font-weight:400;opacity:.75;margin-left:6px;}
+.roomtab.on{background:var(--blue);border-color:var(--blue);color:var(--on-acc);cursor:default;}
+.roomtab.add{border-style:dashed;}
 .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
 .sw{display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:none;cursor:pointer;font-family:inherit;padding:2px;}
 .sw i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid var(--g200);box-shadow:inset 0 0 0 3px var(--card);}
@@ -498,7 +505,7 @@ details.bulk .sub{margin:8px 0;}
 <body>
 <header>
   <div class="hdr-top">
-    <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고<small>관리자 · v21</small></div>
+    <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고<small>관리자 · v22</small></div>
     <div class="hdr-r">
       <button class="btn-sm" id="langBtn">日本語</button>
       <button class="btn-sm icon-btn" id="themeBtn" aria-label="다크 모드">🌙</button>
@@ -528,17 +535,19 @@ details.bulk .sub{margin:8px 0;}
 
   <div id="roomBox" class="login-card" style="display:none;max-width:440px;">
     <h2>내 빙고 방 만들기</h2>
-    <p>계정마다 방이 하나씩 생겨요. 조건, 노래 목록, 시청자 빙고판이 모두 방별로 따로 저장돼요.</p>
+    <p>한 계정으로 방을 여러 개 만들 수 있어요. 조건, 노래 목록, 시청자 빙고판이 모두 방별로 따로 저장돼요.</p>
     <label class="flabel">방 이름 <span>화면 위에 “○○ 노래 빙고”로 보여요</span></label>
     <div class="row"><input class="inp" id="roomNameIn" maxlength="20" placeholder="예: 밍쑨"></div>
     <label class="flabel">방 주소 <span>영문 소문자, 숫자, - 로 3~30자. 나중에 못 바꿔요</span></label>
     <div class="row"><input class="inp" id="roomSlug" maxlength="30" placeholder="예: mingsoon" autocomplete="off" autocapitalize="off"></div>
     <div class="slugprev" id="slugPrev"></div>
     <label class="chk" id="importWrap" style="display:none;margin:10px 0 4px;"><input type="checkbox" id="importLegacy" checked>예전에 쓰던 빙고 데이터(조건, 노래 목록, 보상, 시청자 빙고판) 가져오기</label>
-    <div class="row" style="margin-top:12px;"><button class="btn-blue" id="roomCreate" style="flex:1;">방 만들기</button></div>
+    <label class="chk" id="copyWrap" style="display:none;margin:10px 0 4px;"><input type="checkbox" id="copyRoom" checked>지금 방의 노래 목록, 칸 주제, 보상, 테마와 설정 복사하기</label>
+    <div class="row" style="margin-top:12px;"><button class="btn-line" id="roomCancel" style="display:none;">취소</button><button class="btn-blue" id="roomCreate" style="flex:1;">방 만들기</button></div>
   </div>
 
   <div id="adminWrap">
+    <div class="roombar"><span class="rlabel">내 방</span><span id="roomTabs" style="display:contents"></span><button class="roomtab add" id="newRoomBtn">+ 새 방 만들기</button></div>
     <div class="statusbar">
       <button class="lockbtn locked" id="lockBtn">🔒 잠김</button>
       <span class="lockhint" id="lockHint"></span>
@@ -1032,6 +1041,9 @@ setupHeaderButtons();
 
 // ── 일본어 번역 (화면에 그려지는 한국어 글자를 바로바로 바꿔요) ──
 const JA = {
+  '내 방': 'マイルーム', '+ 새 방 만들기': '+ 新しいルーム', '방 바꾸기': 'ルームを切り替え', '바꾸기': '切り替え', '저장하지 않은 보상 내용은 사라져요. 방을 바꿀까요?': '保存していない特典の内容は消えます。切り替えますか？',
+  '지금 방의 노래 목록, 칸 주제, 보상, 테마와 설정 복사하기': '今のルームの曲リスト・お題・特典・テーマと設定をコピー',
+  '한 계정으로 방을 여러 개 만들 수 있어요. 조건, 노래 목록, 시청자 빙고판이 모두 방별로 따로 저장돼요.': '1つのアカウントで複数のルームを作れます。お題・曲リスト・視聴者のカードはすべてルームごとに保存されます。',
   '크리스마스 노래 빙고': 'クリスマス ソングビンゴ', '노래 목록에서 부르면 좋겠는 곡을 끌어 원하는 칸에 넣어 주세요. 넣은 곡은 끌어서 다른 칸으로 옮기거나, ×를 눌러 뺄 수 있어요.': '曲リストから歌ってほしい曲をドラッグして、好きなマスに入れてください。入れた曲はドラッグで別のマスに移動したり、×で外したりできます。',
   '칸 주제': 'マスのお題', '숨기면 시청자가 원하는 칸에 자유롭게 넣어요. 적어 둔 주제는 지워지지 않아요': '隠すと視聴者が好きなマスに自由に入れられます。入力済みのお題は消えません', '보이기': '表示', '숨기기': '隠す',
   '칸 주제를 숨겼어요.': 'お題を隠しました。', '칸 주제를 다시 보여요.': 'お題を表示しました。', '바꾸지 못했어요.': '変更できませんでした。',
@@ -1245,7 +1257,7 @@ async function login() {
 $('loginBtn').onclick = login;
 $('pwInput').onkeydown = e => { if (e.key === 'Enter') login(); };
 $('emailInput').onkeydown = e => { if (e.key === 'Enter') login(); };
-$('logoutBtn').onclick = () => signOut(auth);
+$('logoutBtn').onclick = async () => { await signOut(auth); location.reload(); };
 let started = false;
 onAuthStateChanged(auth, user => {
   $('loginBox').style.display = user ? 'none' : 'block';
@@ -1268,6 +1280,36 @@ async function isAllowed() {
   if (S.isSuper) return true;
   try { return (await getDoc(doc(db, 'bingoAdmins', myMail()))).exists(); } catch { return false; }
 }
+// ── 방 여러 개: 목록, 전환, 새 방 ──
+const ROOM_KEY = 'msbingo-admin-room';
+const sortRooms = snap => snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) })).sort((a, b) => tms(a.createdAt) - tms(b.createdAt) || a.id.localeCompare(b.id));
+function watchRooms() {
+  onSnapshot(query(collection(db, 'rooms'), where('owner', '==', auth.currentUser.uid)), snap => {
+    $('roomTabs').innerHTML = sortRooms(snap).map(r => `<button class="roomtab${r.id === S.room ? ' on' : ''}" data-room="${esc(r.id)}" title="${esc(r.id)}">${esc(r.name || r.id)}<small>${esc(r.id)}</small></button>`).join('');
+  }, err => console.error(err));
+}
+$('roomTabs').addEventListener('click', async e => {
+  const b = e.target.closest('[data-room]'); if (!b || b.dataset.room === S.room) return;
+  if (S.rwDirty && !await ask('방 바꾸기', esc(tr('저장하지 않은 보상 내용은 사라져요. 방을 바꿀까요?')), '바꾸기')) return;
+  store.set(ROOM_KEY, b.dataset.room); location.reload();
+});
+$('newRoomBtn').onclick = () => {
+  if (!S.meta) return;
+  $('roomNameIn').value = ''; $('roomSlug').value = ''; $('slugPrev').textContent = '';
+  $('importWrap').style.display = 'none'; $('copyWrap').style.display = 'flex'; $('roomCancel').style.display = '';
+  $('adminWrap').style.display = 'none'; $('roomBox').style.display = 'block'; scrollTo(0, 0); $('roomNameIn').focus();
+};
+$('roomCancel').onclick = () => { $('roomBox').style.display = 'none'; $('adminWrap').style.display = 'block'; };
+// 지금 방의 곡과 설정을 새 방으로 (시청자 빙고판과 부른 기록은 복사하지 않음)
+async function copyRoomTo(slug) {
+  const set = {};
+  ['size', 'theme', 'poolMode', 'tagJa', 'tagLib', 'rewards'].forEach(k => { if (S.meta[k] !== undefined) set[k] = S.meta[k]; });
+  const ops = [bt => bt.set(doc(db, 'rooms', slug), set, { merge: true })];
+  if (S.conds.length >= 25) S.conds.forEach(c => ops.push(bt => bt.set(doc(db, 'rooms', slug, 'cells', c.id), { idx: c.idx, cond: c.cond || '', condJa: c.condJa || '', condJaAuto: !!c.condJaAuto })));
+  else ops.push(...defaultCellOps(slug));
+  S.songs.forEach(s => ops.push(bt => bt.set(doc(db, 'rooms', slug, 'songs', s.id), { title: s.title || '', artist: s.artist || '', tags: s.tags || [], titleJa: s.titleJa || '', artistJa: s.artistJa || '', picked: !!s.picked, used: false, sungAt: null, createdAt: s.createdAt || serverTimestamp() })));
+  await runOps(ops);
+}
 async function findRoom(user) {
   await checkSuper();
   if (!await isAllowed()) {
@@ -1275,8 +1317,11 @@ async function findRoom(user) {
     return;
   }
   try {
-    const snap = await getDocs(query(collection(db, 'rooms'), where('owner', '==', user.uid), limit(1)));
-    if (!snap.empty) { enterRoom(snap.docs[0].id); return; }
+    const snap = await getDocs(query(collection(db, 'rooms'), where('owner', '==', user.uid)));
+    if (!snap.empty) {
+      const ids = sortRooms(snap).map(r => r.id), last = store.get(ROOM_KEY);
+      enterRoom(ids.includes(last) ? last : ids[0]); return;
+    }
   } catch (e) { console.error(e); toast('방 정보를 불러오지 못했어요. ' + fbErr(e)); return; }
   $('roomBox').style.display = 'block';
   try {
@@ -1290,7 +1335,7 @@ function enterRoom(id) {
   $('viewerLink').href = viewerUrl(); $('shareUrl').value = viewerUrl(); $('roomSlugShow').textContent = id;
   $('myEmail').textContent = (auth.currentUser && auth.currentUser.email) || '';
   if (S.isSuper) { $('adminsCard').style.display = 'block'; watchAdmins(); }
-  subscribe();
+  store.set(ROOM_KEY, id); watchRooms(); subscribe();
 }
 $('roomSlug').addEventListener('input', () => {
   const v = $('roomSlug').value.trim().toLowerCase();
@@ -1323,6 +1368,10 @@ $('roomCreate').onclick = async () => {
     const ref = doc(db, 'rooms', slug);
     if ((await getDoc(ref)).exists()) { toast('이미 쓰고 있는 방 주소예요. 다른 주소를 적어 주세요.'); return; }
     await setDoc(ref, { owner: auth.currentUser.uid, name, locked: true, rewards: LANG === 'ja' ? DEFAULT_REWARDS_JA : DEFAULT_REWARDS, createdAt: serverTimestamp() });
+    if (S.room) {   // 이미 방이 있는 상태에서 하나 더 만든 경우
+      if ($('copyRoom').checked) await copyRoomTo(slug); else await runOps(defaultCellOps(slug));
+      store.set(ROOM_KEY, slug); toast('방을 만들었어요.'); setTimeout(() => location.reload(), 700); return;
+    }
     if ($('importWrap').style.display !== 'none' && $('importLegacy').checked) {
       const r = await importLegacy(slug);
       toast(`방을 만들고 노래 ${r.songs}곡${r.boards ? `, 시청자 빙고판 ${r.boards}개` : ''}를 가져왔어요.`);
