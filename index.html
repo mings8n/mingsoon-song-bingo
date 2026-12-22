@@ -91,6 +91,8 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 48px;}
 .pool .sub{font-size:12px;color:var(--g400);margin-bottom:10px;}
 .search{width:100%;padding:9px 12px;border:1px solid var(--g200);border-radius:8px;font-size:14px;font-family:inherit;background:var(--g50);outline:none;}
 .search:focus{border-color:var(--blue);background:var(--card);}
+.tag .tc{margin-left:4px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.75;}
+.tag .tc.full{opacity:1;}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0;}
 .tag{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--g200);background:var(--card);color:var(--g600);cursor:pointer;font-family:inherit;}
 .tag.on{background:var(--g800);border-color:var(--g800);color:white;}
@@ -347,7 +349,7 @@ input,textarea,select{color:var(--g800);}
 <header>
   <div class="hdr-top">
     <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고</div>
-    <div class="hdr-r"><span style="font-size:11px;color:var(--g300);">v21</span><button class="btn-sm" id="langBtn">日本語</button><button class="btn-sm icon-btn" id="themeBtn" aria-label="다크 모드">🌙</button><a href="admin.html" class="btn-sm">관리자</a></div>
+    <div class="hdr-r"><span style="font-size:11px;color:var(--g300);">v24</span><button class="btn-sm" id="langBtn">日本語</button><button class="btn-sm icon-btn" id="themeBtn" aria-label="다크 모드">🌙</button><a href="admin.html" class="btn-sm">관리자</a></div>
   </div>
   <div class="nowbar" id="nowBar" hidden><span class="now-label">최근 부른 곡</span><div class="now-list" id="nowList"></div></div>
 </header>
@@ -1085,11 +1087,13 @@ function renderBoard() {
   requestAnimationFrame(() => drawBingoLines(b, order));
 }
 function renderTags() {
-  const set = new Set();
-  S.songs.filter(s => inRound(s, S.meta)).forEach(s => (s.tags||[]).forEach(t => set.add(t)));
+  const set = new Set(), pool = S.songs.filter(s => inRound(s, S.meta)), mine = new Set(myIds().slice(0, NN()).filter(Boolean));
+  pool.forEach(s => (s.tags||[]).forEach(t => set.add(t)));
+  // 태그별 곡 수와 내 빙고판에 넣은 곡 수 (예: 확정곡 3/15)
+  const cnt = t => { const l = t === '전체' ? pool : pool.filter(s => (s.tags||[]).includes(t)), n = l.filter(s => mine.has(s.id)).length; return `<span class="tc${n && n === l.length ? ' full' : ''}">${n}/${l.length}</span>`; };
   const list = ['전체', ...[...set].sort((a,b)=>a.localeCompare(b,'ko'))];
   if (!list.includes(S.tag)) S.tag = '전체';
-  $('tags').innerHTML = list.length > 1 ? list.map(t => `<button class="tag${t===S.tag?' on':''}" data-tag="${esc(t)}"${t==='전체'?'':` style="${tagVars(t)}"`}>${esc(t==='전체'?t:tagText(t))}</button>`).join('') : '';
+  $('tags').innerHTML = list.length > 1 ? list.map(t => `<button class="tag${t===S.tag?' on':''}" data-tag="${esc(t)}"${t==='전체'?'':` style="${tagVars(t)}"`}>${esc(t==='전체'?t:tagText(t))}${cnt(t)}</button>`).join('') : '';
 }
 function renderSongs() {
   const mine = new Set(myIds().slice(0, NN()).filter(Boolean)), q = S.q.trim().toLowerCase();

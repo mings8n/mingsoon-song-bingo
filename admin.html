@@ -91,6 +91,8 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 48px;}
 .pool .sub{font-size:12px;color:var(--g400);margin-bottom:10px;}
 .search{width:100%;padding:9px 12px;border:1px solid var(--g200);border-radius:8px;font-size:14px;font-family:inherit;background:var(--g50);outline:none;}
 .search:focus{border-color:var(--blue);background:var(--card);}
+.tag .tc{margin-left:4px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.75;}
+.tag .tc.full{opacity:1;}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0;}
 .tag{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--g200);background:var(--card);color:var(--g600);cursor:pointer;font-family:inherit;}
 .tag.on{background:var(--g800);border-color:var(--g800);color:white;}
@@ -505,7 +507,7 @@ details.bulk .sub{margin:8px 0;}
 <body>
 <header>
   <div class="hdr-top">
-    <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고<small>관리자 · v23</small></div>
+    <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고<small>관리자 · v24</small></div>
     <div class="hdr-r">
       <button class="btn-sm" id="langBtn">日本語</button>
       <button class="btn-sm icon-btn" id="themeBtn" aria-label="다크 모드">🌙</button>
@@ -1511,7 +1513,10 @@ function renderBoard() {
 function renderTags() {
   const list = ['전체', ...songTags()];
   if (!list.includes(S.tag)) S.tag = '전체';
-  $('tags').innerHTML = list.length > 1 ? list.map(t => `<button class="tag${t===S.tag?' on':''}" data-tag="${esc(t)}"${t==='전체'?'':` style="${tagVars(t)}"`}>${esc(t==='전체'?t:tagText(t))}</button>`).join('') : '';
+  // 태그별 곡 수 ('이번 판 곡만 보기'를 켜면 고른 곡만 셈)
+  const onlyPicked = S.meta && S.meta.poolMode === 'picked' && $('onlyPicked').checked, pool = S.songs.filter(s => !onlyPicked || s.picked);
+  const cnt = t => `<span class="tc">${t === '전체' ? pool.length : pool.filter(s => (s.tags||[]).includes(t)).length}</span>`;
+  $('tags').innerHTML = list.length > 1 ? list.map(t => `<button class="tag${t===S.tag?' on':''}" data-tag="${esc(t)}"${t==='전체'?'':` style="${tagVars(t)}"`}>${esc(t==='전체'?t:tagText(t))}${cnt(t)}</button>`).join('') : '';
 }
 function visibleSongs() {
   const q = S.q.trim().toLowerCase(), onlyPicked = S.meta && S.meta.poolMode === 'picked' && $('onlyPicked').checked;
@@ -1639,7 +1644,7 @@ async function pickVisible(on) {
 }
 $('pickAll').onclick = () => pickVisible(true);
 $('unpickAll').onclick = () => pickVisible(false);
-$('onlyPicked').onchange = () => renderSongs();
+$('onlyPicked').onchange = () => { renderTags(); renderSongs(); };
 
 // ── 보이는 곡에 태그 붙이기 / 떼기 ──
 S.tmTags = new Set();
