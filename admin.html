@@ -507,7 +507,7 @@ details.bulk .sub{margin:8px 0;}
 <body>
 <header>
   <div class="hdr-top">
-    <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고<small>관리자 · v24</small></div>
+    <div class="logo"><span id="roomTitle"></span> <em>노래</em> 빙고<small>관리자 · v25</small></div>
     <div class="hdr-r">
       <button class="btn-sm" id="langBtn">日本語</button>
       <button class="btn-sm icon-btn" id="themeBtn" aria-label="다크 모드">🌙</button>
@@ -624,7 +624,11 @@ details.bulk .sub{margin:8px 0;}
       <div class="card wide">
         <h2>참여자 빙고판</h2>
         <div class="sub">빙고 줄 수가 많은 순서예요. 보기를 누르면 그 사람 빙고판을 볼 수 있어요.</div>
-        <input class="inp pfilter" id="pFilter" placeholder="닉네임 검색">
+        <div class="row" style="align-items:center;margin-bottom:8px;">
+          <input class="inp pfilter" id="pFilter" placeholder="닉네임 검색" style="margin-bottom:0">
+          <button class="btn-blue sm" id="coinExport" style="margin-left:auto">🪙 코인 지급용 파일 내려받기</button>
+        </div>
+        <div class="sub" id="coinRule" style="margin:0 0 8px;">올빙고(전부) 300 · 7빙고 이상 200 · 3빙고 이상 100코인 — 교환소 관리자 → 코인 지급 → 엑셀로 한꺼번에 지급에 그대로 올리면 돼요.</div>
         <div class="pwrap" id="pList"><div class="empty">아직 참여한 사람이 없어요.</div></div>
       </div>
 
@@ -1833,6 +1837,39 @@ function startCondEdit(idx) {
   });
   inp.addEventListener('blur', () => finish(true));
 }
+
+// ── 교환소 코인 지급용 파일 (닉네임, 빙고, 코인) ──
+// 올빙고(가로+세로+대각선 전부) 300 / 7빙고 이상 200 / 3빙고 이상 100 / 그 밖은 제외
+function coinFor(n) {
+  const all = gridN() * 2 + 2;
+  if (n >= all) return 300;
+  if (n >= 7) return 200;
+  if (n >= 3) return 100;
+  return 0;
+}
+$('coinExport').onclick = () => {
+  if (!S.boards.length) return toast('아직 참여한 사람이 없어요.');
+  // 같은 닉네임이 여러 개면 빙고가 가장 많은 판 하나만
+  const best = new Map();
+  participants().forEach(p => {
+    const nick = String(p.b.nick || '').trim(); if (!nick) return;
+    const k = nick.toLowerCase(), cur = best.get(k);
+    if (!cur || p.n > cur.n) best.set(k, { nick, n: p.n });
+  });
+  const all = gridN() * 2 + 2;
+  const rows = [...best.values()].map(x => ({ ...x, coin: coinFor(x.n) })).filter(x => x.coin > 0)
+    .sort((a, b) => b.n - a.n || a.nick.localeCompare(b.nick, 'ko'));
+  if (!rows.length) return toast('3빙고 이상인 사람이 아직 없어요.');
+  const q = v => /[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+  const csv = '\uFEFF닉네임,빙고,코인\n' + rows.map(r => [q(r.nick), r.n >= all ? `${r.n} (올빙고)` : r.n, r.coin].join(',')).join('\n') + '\n';
+  const d = new Date(), stamp = `${d.getMonth() + 1}${String(d.getDate()).padStart(2, '0')}_${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `노래빙고_코인지급_${S.room}_${stamp}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const sum = rows.reduce((m, r) => m + r.coin, 0);
+  toast(`${rows.length}명 · 총 ${sum.toLocaleString()}코인 파일을 내려받았어요.`);
+};
 
 // ── 참여자 ──
 $('pFilter').addEventListener('input', e => { S.pFilter = e.target.value; renderParticipants(); });
